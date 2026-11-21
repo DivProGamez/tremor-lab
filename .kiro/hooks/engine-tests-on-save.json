@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run engine unit tests on save",
+      "trigger": "PostFileSave",
+      "matcher": "src/engine/.*\\\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx vitest run --reporter=verbose src/engine 2>&1 | tail -40",
+        "timeout": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check forbidden scientific claims in copy",
+      "trigger": "PostFileSave",
+      "matcher": "(README|docs/|src/ui/).*\\\\.(md|tsx?|html)$",
+      "action": {
+        "type": "command",
+        "command": "node -e \"\nconst fs = require('fs');\nconst path = require('path');\nconst forbidden = ['predicts','diagnoses','patients','Parkinson','WCAG compliant','WCAG certified','validated','confirmed','proven','risk score'];\nconst files = process.argv.slice(1);\nlet found = false;\nfor (const f of files) {\n  if (!fs.existsSync(f)) continue;\n  const lines = fs.readFileSync(f,'utf8').split('\\n');\n  lines.forEach((line,i) => {\n    forbidden.forEach(term => {\n      if (line.toLowerCase().includes(term.toLowerCase())) {\n        console.error(f+':'+(i+1)+': forbidden term \\\"'+term+'\\\" — '+line.trim());\n        found = true;\n      }\n    });\n  });\n}\nif (found) process.exit(2);\n\" -- \"$KIRO_FILE_PATH\" 2>&1",
+        "timeout": 15
+      }
+    }
+  ]
+}

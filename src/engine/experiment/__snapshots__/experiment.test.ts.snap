@@ -1,0 +1,3 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`experiment runner (K2 determinism) > golden hash for the K2 fixture is stable (regression guard) 1`] = `"29034accfa12669ae5f0873ed473145fb92dd7e6b842871f2936b3bef2e89d68"`;

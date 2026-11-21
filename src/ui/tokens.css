@@ -1,0 +1,106 @@
+/*
+ * Tremor Lab — design tokens.
+ *
+ * Direction: graphite surfaces, hairline rules, faint measurement grid,
+ * tabular monospace numerals, one phosphor accent.
+ * From planning/UX-DESIGN.md.
+ *
+ * Token-only file; no visual polish implemented here.
+ * Claude Opus will implement the full UI.
+ */
+
+:root {
+  /* Graphite surface palette */
+  --color-surface-0: #0d0d0d;   /* deepest background */
+  --color-surface-1: #161616;   /* panel background */
+  --color-surface-2: #1f1f1f;   /* raised surface */
+  --color-surface-3: #2a2a2a;   /* hover / selected */
+
+  /* Hairline rules */
+  --color-rule: #333333;
+  --color-rule-faint: #222222;
+
+  /* Phosphor accent (one colour; not a palette) */
+  --color-accent: #39ff14;      /* phosphor green */
+  --color-accent-dim: #1a7a08;
+
+  /* Outcome encoding — colour-blind safe (colour + shape) */
+  --color-hit: #22d3ee;         /* cyan — hit dot */
+  --color-wrong: #f97316;       /* orange — wrong-target cross */
+  --color-miss: #6b7280;        /* grey — miss ring */
+
+  /* Type */
+  --font-prose: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Measurement grid (subtle background pattern) */
+  --grid-size: 24px;
+  --grid-color: rgba(255, 255, 255, 0.025);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Border radius */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  /* Zone widths */
+  --width-protocol: 240px;
+  --width-readout: 320px;
+
+  /* Touch target minimum (own accessibility) */
+  --min-touch-target: 44px;
+}
+
+/* Measurement grid background utility */
+.measurement-grid {
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+/* Monospace numbers utility */
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Suture line between zones (Frankenstein reference) */
+.suture {
+  border-left: 1px solid var(--color-rule);
+  position: relative;
+}
+
+.suture::before {
+  content: attr(data-label);
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateX(-50%) rotate(-90deg);
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--color-rule);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* Base reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface-0);
+  color: #e5e7eb;
+  font-family: var(--font-prose);
+  font-size: 14px;
+  line-height: 1.5;
+}

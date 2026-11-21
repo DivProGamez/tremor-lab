@@ -1,0 +1,27 @@
+{
+  "dialog": {
+    "agreement": "99.99%",
+    "detail": "23,998 of 24,000 grid points",
+    "firstDisagreements": [
+      "(24.5, 136.5) geometric=none dom=delete",
+      "(24.5, 188.5) geometric=none dom=cancel"
+    ]
+  },
+  "toolbar": {
+    "agreement": "100.00%",
+    "detail": "14,450 of 14,450 grid points",
+    "firstDisagreements": []
+  },
+  "list": {
+    "agreement": "100.00%",
+    "detail": "16,150 of 16,150 grid points",
+    "firstDisagreements": []
+  },
+  "settings": {
+    "agreement": "100.00%",
+    "detail": "46,479 of 46,480 grid points",
+    "firstDisagreements": [
+      "(172.5, 256.5) geometric=none dom=autosync"
+    ]
+  }
+}

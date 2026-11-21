@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "useDefineForClassFields": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "paths": {
+      "@engine/*": ["./src/engine/*"],
+      "@dom/*": ["./src/dom/*"],
+      "@ui/*": ["./src/ui/*"]
+    },
+    "outDir": "./dist"
+  },
+  "include": ["src", "tests", "tools"],
+  "exclude": ["node_modules", "dist"]
+}

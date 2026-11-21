@@ -1,0 +1,50 @@
+{
+  "name": "tremor-lab",
+  "version": "0.1.0",
+  "description": "Exploratory touchscreen interaction laboratory — estimates wrong-target activation under induced tremor",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:engine": "vitest run --project engine",
+    "test:ui": "vitest run --project ui",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tools tests",
+    "ingest": "tsx tools/ingest/ingest.ts data/raw/phone_data.zip",
+    "claims": "node tools/claims/claims-check.mjs",
+    "killtest": "tsx tools/killtest/run-kill-test.ts",
+    "test:e2e": "playwright test --grep-invert screenshots",
+    "screenshots": "playwright test screenshots --project=chromium",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run claims"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.1",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@fast-check/vitest": "^0.1.5",
+    "@playwright/test": "^1.48.0",
+    "@testing-library/react": "^16.0.1",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@typescript-eslint/eslint-plugin": "^8.13.0",
+    "@typescript-eslint/parser": "^8.13.0",
+    "@vitejs/plugin-react": "^4.3.3",
+    "eslint": "^9.14.0",
+    "fast-check": "^3.22.0",
+    "jsdom": "^25.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.4"
+  },
+  "license": "MIT"
+}

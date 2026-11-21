@@ -1,0 +1,1272 @@
+{
+  "generatedBy": "tools/killtest/run-kill-test.ts (Opus)",
+  "generatedAt": "2026-11-21T11:45:31.451Z",
+  "node": "v24.11.0",
+  "commit": null,
+  "thresholdsSource": "planning/KILL-TEST.md (unchanged)",
+  "crossBrowserK2": "See tests/playwright/determinism.spec.ts and docs/evidence/playwright-*.txt",
+  "gate": "CONDITIONAL GO (K6 partly fails: coverage) — K1 passed only under an owner-approved deviation (stimulation-level coding inferred, not documented)",
+  "calibrationHash": "2d497d222284a907c0c3f4c2954593b508a9529922c2f7be9b5c10796f1a98bd",
+  "items": [
+    {
+      "id": "K1",
+      "kind": "ingestion",
+      "description": "Dataset ingestion: SHA-256, inventory, schema, level encoding, row count, Miss recomputation, per-level check.",
+      "status": "PASS",
+      "evidence": {
+        "sha256": "b80a08579ae8536d65f34bea3a7aa733045d98698aacca3475d3de04ebdbeaf7",
+        "files": 384,
+        "sd1Files": 96,
+        "participants": 24,
+        "rows": 14688,
+        "rowCountMatchesPublished": true,
+        "missAgreementRate": 1,
+        "conditionValues": [
+          "C01",
+          "C02",
+          "C03",
+          "C10"
+        ],
+        "levelMapping": {
+          "C10": "none",
+          "C01": "light",
+          "C02": "medium",
+          "C03": "strong"
+        },
+        "levelMappingSource": "human-supplied: Owner-approved exploratory deviation (2026-11-21): inferred, not documented by the authors. Unique code-to-level assignment matching the published per-level error rates (max |diff| 0.04 pp); per-code mean offsets rise in the same order. Circular with K1 step 6; see docs/kill-test-report.md.",
+        "conditionSummaries": [
+          {
+            "condition": "C01",
+            "rows": 3672,
+            "participants": 24,
+            "errorRate": 0.0656318082788671,
+            "meanAbsOffsetPx": 32.425320414828406,
+            "sdDxPx": 24.859537325247153,
+            "sdDyPx": 25.1328457692732
+          },
+          {
+            "condition": "C02",
+            "rows": 3672,
+            "participants": 24,
+            "errorRate": 0.12336601307189543,
+            "meanAbsOffsetPx": 37.96541388253624,
+            "sdDxPx": 28.53861114214337,
+            "sdDyPx": 31.254859237019964
+          },
+          {
+            "condition": "C03",
+            "rows": 3672,
+            "participants": 24,
+            "errorRate": 0.19172113289760348,
+            "meanAbsOffsetPx": 44.46980869950769,
+            "sdDxPx": 34.35593726269865,
+            "sdDyPx": 37.47979253978924
+          },
+          {
+            "condition": "C10",
+            "rows": 3672,
+            "participants": 24,
+            "errorRate": 0.03867102396514161,
+            "meanAbsOffsetPx": 29.23806696557636,
+            "sdDxPx": 23.125857713785955,
+            "sdDyPx": 21.463521840493637
+          }
+        ],
+        "consistentPermutationsInformationalOnly": [
+          {
+            "mapping": {
+              "C10": "none",
+              "C01": "light",
+              "C02": "medium",
+              "C03": "strong"
+            },
+            "maxAbsDiffPp": 0.03681917211329072
+          }
+        ],
+        "perLevelErrorRates": [
+          {
+            "level": "none",
+            "computed": 0.03867102396514161,
+            "published": 0.039,
+            "withinTolerance": true,
+            "differencePercentagePoints": -0.03289760348583887
+          },
+          {
+            "level": "light",
+            "computed": 0.0656318082788671,
+            "published": 0.066,
+            "withinTolerance": true,
+            "differencePercentagePoints": -0.03681917211329072
+          },
+          {
+            "level": "medium",
+            "computed": 0.12336601307189543,
+            "published": 0.123,
+            "withinTolerance": true,
+            "differencePercentagePoints": 0.03660130718954324
+          },
+          {
+            "level": "strong",
+            "computed": 0.19172113289760348,
+            "published": 0.192,
+            "withinTolerance": true,
+            "differencePercentagePoints": -0.02788671023965239
+          }
+        ],
+        "blockers": [],
+        "warnings": [
+          "Column names carry unit suffixes not in the documented schema (treated as the same columns): FingerDownUpTime(ms) → FingerDownUpTime; MT(ms) → MT; SensorT(ms) → SensorT.",
+          "Level mapping supplied by a human (human-supplied: Owner-approved exploratory deviation (2026-11-21): inferred, not documented by the authors. Unique code-to-level assignment matching the published per-level error rates (max |diff| 0.04 pp); per-code mean offsets rise in the same order. Circular with K1 step 6; see docs/kill-test-report.md.); it is not derivable from the files."
+        ]
+      }
+    },
+    {
+      "id": "K2-node",
+      "kind": "invariant",
+      "description": "Same seed/config → identical result hash (Node); prefix N=1000 vs N=5000; different seed differs.",
+      "status": "PASS",
+      "evidence": {
+        "fixtureSnapshotHash": "60de4c6f6066e6a1f955b6355135c80b20417c34c996f0227669708db0101030",
+        "seed": 20261204,
+        "trials": 5000,
+        "sigma": 12,
+        "resultHash": "3e6d078aab987e4f5cac26c147c7ad500e99640faccf3e886e2500470ce10606",
+        "prefixOk": true,
+        "differentSeedDiffers": true
+      }
+    },
+    {
+      "id": "K3",
+      "kind": "invariant",
+      "description": "Partition; isolated target → 0 wrong; M0 interior aim → 100% hits; translation invariance. Hand fixtures in src/engine/**/classify.test.ts.",
+      "status": "PASS",
+      "evidence": {
+        "partition": true,
+        "isolatedWrong": 0,
+        "m0AllHits": true,
+        "translationOk": true
+      }
+    },
+    {
+      "id": "K4-invariant",
+      "kind": "invariant",
+      "description": "Superset hit region, fixed draws and spread, no other change → hits never decrease.",
+      "status": "PASS",
+      "evidence": {
+        "supersetOk": true
+      }
+    },
+    {
+      "id": "K4-expectation",
+      "kind": "expectation",
+      "description": "Miss rate rises with spread (what-if σ stands in for levels); wrong-neighbour rate falls as the gap grows.",
+      "status": "PASS",
+      "evidence": {
+        "missTable": [
+          {
+            "diameterCssPx": 34,
+            "missRateBySigma": [
+              {
+                "sigma": 4,
+                "miss": 0
+              },
+              {
+                "sigma": 8,
+                "miss": 0.1
+              },
+              {
+                "sigma": 12,
+                "miss": 0.36425
+              },
+              {
+                "sigma": 16,
+                "miss": 0.56325
+              }
+            ]
+          },
+          {
+            "diameterCssPx": 51,
+            "missRateBySigma": [
+              {
+                "sigma": 4,
+                "miss": 0
+              },
+              {
+                "sigma": 8,
+                "miss": 0.00525
+              },
+              {
+                "sigma": 12,
+                "miss": 0.1
+              },
+              {
+                "sigma": 16,
+                "miss": 0.279
+              }
+            ]
+          },
+          {
+            "diameterCssPx": 82,
+            "missRateBySigma": [
+              {
+                "sigma": 4,
+                "miss": 0
+              },
+              {
+                "sigma": 8,
+                "miss": 0
+              },
+              {
+                "sigma": 12,
+                "miss": 0.0025
+              },
+              {
+                "sigma": 16,
+                "miss": 0.03725
+              }
+            ]
+          }
+        ],
+        "gapSweep": [
+          {
+            "gapCssPx": 0,
+            "wrongRate": 0.03112449799196787,
+            "lower": 0.024355179245139365,
+            "upper": 0.03969873561488833
+          },
+          {
+            "gapCssPx": 4,
+            "wrongRate": 0.015562248995983935,
+            "lower": 0.01098499686134046,
+            "upper": 0.022004326307745965
+          },
+          {
+            "gapCssPx": 8,
+            "wrongRate": 0.0050200803212851405,
+            "lower": 0.002729106073683571,
+            "upper": 0.009216461433797484
+          },
+          {
+            "gapCssPx": 16,
+            "wrongRate": 0.000502008032128514,
+            "lower": 0.00008862224059649607,
+            "upper": 0.0028381928404822582
+          },
+          {
+            "gapCssPx": 24,
+            "wrongRate": 0,
+            "lower": 1.0842021724855044e-19,
+            "upper": 0.0019247314781451652
+          },
+          {
+            "gapCssPx": 32,
+            "wrongRate": 0,
+            "lower": 1.0842021724855044e-19,
+            "upper": 0.0019247314781451652
+          }
+        ],
+        "missOrdered": true,
+        "wrongFallsWithGap": true,
+        "note": "Spread is a what-if parameter, not a calibrated stimulation level."
+      }
+    },
+    {
+      "id": "K7-whatif",
+      "kind": "empirical",
+      "description": "≥3 geometry-passing pairs with non-overlapping 95% PARTICIPANT-BOOTSTRAP intervals.",
+      "status": "BLOCKED",
+      "evidence": {
+        "reason": "The pass criterion needs participant-bootstrap intervals, which need K1 data. The rows below use what-if σ = 12 px and Monte Carlo (Wilson) intervals only; they show the geometry check can leave information on the table under a what-if spread, not that any rate is real.",
+        "whatIfRows": [
+          {
+            "name": "stacked 44px, gap 8 vs 24",
+            "a": {
+              "k": 7,
+              "n": 1973,
+              "rate": 0.0035478966041561076,
+              "lower": 0.0017196608092385811,
+              "upper": 0.007305574270256648,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 0,
+              "n": 1973,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0019432306339173503,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": false
+          },
+          {
+            "name": "stacked 44px vs 56px tall, gap 8",
+            "a": {
+              "k": 7,
+              "n": 1973,
+              "rate": 0.0035478966041561076,
+              "lower": 0.0017196608092385811,
+              "upper": 0.007305574270256648,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 1,
+              "n": 1973,
+              "rate": 0.0005068423720223011,
+              "lower": 0.00008947572667659161,
+              "upper": 0.0028654698280375984,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": false
+          },
+          {
+            "name": "stacked gap 4 vs 16",
+            "a": {
+              "k": 25,
+              "n": 1973,
+              "rate": 0.012671059300557527,
+              "lower": 0.008597335881736515,
+              "upper": 0.018638767772101838,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 1,
+              "n": 1973,
+              "rate": 0.0005068423720223011,
+              "lower": 0.00008947572667659161,
+              "upper": 0.0028654698280375984,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": true
+          },
+          {
+            "name": "squares 44, gap 0 vs 8",
+            "a": {
+              "k": 66,
+              "n": 1973,
+              "rate": 0.03345159655347187,
+              "lower": 0.026380011304419033,
+              "upper": 0.04233640410208977,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 10,
+              "n": 1973,
+              "rate": 0.00506842372022301,
+              "lower": 0.0027554088642476647,
+              "upper": 0.009304970977638084,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": true
+          },
+          {
+            "name": "squares 44, gap 8 vs 24",
+            "a": {
+              "k": 10,
+              "n": 1973,
+              "rate": 0.00506842372022301,
+              "lower": 0.0027554088642476647,
+              "upper": 0.009304970977638084,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 0,
+              "n": 1973,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0019432306339173503,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": true
+          },
+          {
+            "name": "squares 32 vs 48, gap 4",
+            "a": {
+              "k": 82,
+              "n": 1973,
+              "rate": 0.04156107450582869,
+              "lower": 0.033608862858204906,
+              "upper": 0.051294991281053325,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 17,
+              "n": 1973,
+              "rate": 0.008616320324379118,
+              "lower": 0.005386576216475344,
+              "upper": 0.013755808070988286,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": true
+          },
+          {
+            "name": "squares 24, gap 0 vs 12",
+            "a": {
+              "k": 218,
+              "n": 1973,
+              "rate": 0.11049163710086163,
+              "lower": 0.0974080251453931,
+              "upper": 0.12508905822223537,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 26,
+              "n": 1973,
+              "rate": 0.013177901672579827,
+              "lower": 0.009008718494578596,
+              "upper": 0.019239100080056595,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": true
+          },
+          {
+            "name": "squares 36, gap 2 vs 10",
+            "a": {
+              "k": 87,
+              "n": 1973,
+              "rate": 0.04409528636594019,
+              "lower": 0.03588760270297232,
+              "upper": 0.05407482604027012,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 15,
+              "n": 1973,
+              "rate": 0.007602635580334516,
+              "lower": 0.004612718879065623,
+              "upper": 0.012506235566804323,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": true
+          },
+          {
+            "name": "squares 40, gap 4 vs 6",
+            "a": {
+              "k": 43,
+              "n": 1973,
+              "rate": 0.021794221996958945,
+              "lower": 0.01622027766168741,
+              "upper": 0.029226694566494058,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 27,
+              "n": 1973,
+              "rate": 0.013684744044602128,
+              "lower": 0.009421910313419206,
+              "upper": 0.019837623182012824,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": false
+          },
+          {
+            "name": "squares 56, gap 0 vs 4",
+            "a": {
+              "k": 18,
+              "n": 1973,
+              "rate": 0.00912316269640142,
+              "lower": 0.005778611480713394,
+              "upper": 0.01437548772754708,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 5,
+              "n": 1973,
+              "rate": 0.002534211860111505,
+              "lower": 0.0010829346148120544,
+              "upper": 0.0059188706230894955,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": false
+          },
+          {
+            "name": "stacked 44 vs 48 tall, gap 12",
+            "a": {
+              "k": 1,
+              "n": 1973,
+              "rate": 0.0005068423720223011,
+              "lower": 0.00008947572667659161,
+              "upper": 0.0028654698280375984,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 1,
+              "n": 1973,
+              "rate": 0.0005068423720223011,
+              "lower": 0.00008947572667659161,
+              "upper": 0.0028654698280375984,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": false
+          },
+          {
+            "name": "squares 28, gap 4 vs 20",
+            "a": {
+              "k": 111,
+              "n": 1973,
+              "rate": 0.05625950329447542,
+              "lower": 0.04692776803312718,
+              "upper": 0.06731581880923942,
+              "geometryAllPass": true
+            },
+            "b": {
+              "k": 2,
+              "n": 1973,
+              "rate": 0.0010136847440446021,
+              "lower": 0.0002780329465299357,
+              "upper": 0.0036886275289810945,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "wilsonNonOverlap": true
+          }
+        ],
+        "whatIfPairsWithBothGeometryPassAndWilsonSeparation": 7
+      }
+    },
+    {
+      "id": "K8-identical",
+      "kind": "invariant",
+      "description": "Identical layouts with common random numbers → paired difference exactly 0.",
+      "status": "PASS",
+      "evidence": {
+        "difference": 0,
+        "interval": {
+          "lower": 0,
+          "upper": 0,
+          "confidence": 0.95,
+          "method": "exact-zero"
+        },
+        "verdict": "identical"
+      }
+    },
+    {
+      "id": "K8-AA",
+      "kind": "expectation",
+      "description": "A/A over 200 independent seed pairs: 95% interval excludes 0 in no more than ~10%.",
+      "status": "PASS",
+      "evidence": {
+        "seedPairs": 200,
+        "excludesZero": 5,
+        "fraction": 0.025,
+        "interval": "Newcombe hybrid score (independent runs)",
+        "trialsPerRun": 1000,
+        "sigma": 12
+      }
+    },
+    {
+      "id": "K8-paired",
+      "kind": "invariant",
+      "description": "Paired comparison reports both absolute rates and the paired difference with a paired-bootstrap interval.",
+      "status": "PASS",
+      "evidence": {
+        "intendedId": "cancel",
+        "activatedId": "delete",
+        "paired": true,
+        "notPairedReason": null,
+        "nBefore": 1437,
+        "nAfter": 1437,
+        "kBefore": 4,
+        "kAfter": 0,
+        "rateBefore": 0.0027835768963117608,
+        "rateAfter": 0,
+        "difference": -0.0027835768963117608,
+        "interval": {
+          "lower": -0.0055671537926235215,
+          "upper": -0.0006958942240779402,
+          "confidence": 0.95,
+          "method": "paired-bootstrap-percentile",
+          "resamples": 2000
+        },
+        "fixedTrials": 4,
+        "newTrials": 0,
+        "verdict": "reduced"
+      }
+    },
+    {
+      "id": "K4-levels",
+      "kind": "expectation",
+      "description": "M1 miss rate ordered none ≤ light ≤ medium ≤ strong on isolated circles at each measured width.",
+      "status": "PASS",
+      "evidence": {
+        "k4": [
+          {
+            "widthCssPx": 33.993,
+            "missByLevel": [
+              {
+                "level": "none",
+                "miss": 0.091625
+              },
+              {
+                "level": "light",
+                "miss": 0.13925
+              },
+              {
+                "level": "medium",
+                "miss": 0.26575
+              },
+              {
+                "level": "strong",
+                "miss": 0.385375
+              }
+            ]
+          },
+          {
+            "widthCssPx": 50.99,
+            "missByLevel": [
+              {
+                "level": "none",
+                "miss": 0.019875
+              },
+              {
+                "level": "light",
+                "miss": 0.044625
+              },
+              {
+                "level": "medium",
+                "miss": 0.08625
+              },
+              {
+                "level": "strong",
+                "miss": 0.152375
+              }
+            ]
+          },
+          {
+            "widthCssPx": 81.584,
+            "missByLevel": [
+              {
+                "level": "none",
+                "miss": 0.005
+              },
+              {
+                "level": "light",
+                "miss": 0.005875
+              },
+              {
+                "level": "medium",
+                "miss": 0.010375
+              },
+              {
+                "level": "strong",
+                "miss": 0.036875
+              }
+            ]
+          }
+        ],
+        "ordered": true,
+        "trialsPerCell": 8000
+      }
+    },
+    {
+      "id": "K5",
+      "kind": "empirical (in-sample)",
+      "description": "Simulated vs observed miss rate in the 12 level × width cells with M1 built on all participants. A fit check, not independent validation.",
+      "status": "REPORTED",
+      "evidence": {
+        "cells": [
+          {
+            "level": "none",
+            "widthCssPx": 33.993,
+            "observed": 0.0931372549019608,
+            "simulated": 0.09195,
+            "diffPp": -0.11872549019607964
+          },
+          {
+            "level": "none",
+            "widthCssPx": 50.99,
+            "observed": 0.018790849673202614,
+            "simulated": 0.0194,
+            "diffPp": 0.060915032679738704
+          },
+          {
+            "level": "none",
+            "widthCssPx": 81.584,
+            "observed": 0.004084967320261438,
+            "simulated": 0.00445,
+            "diffPp": 0.03650326797385618
+          },
+          {
+            "level": "light",
+            "widthCssPx": 33.993,
+            "observed": 0.14542483660130717,
+            "simulated": 0.147,
+            "diffPp": 0.15751633986928193
+          },
+          {
+            "level": "light",
+            "widthCssPx": 50.99,
+            "observed": 0.04575163398692811,
+            "simulated": 0.04385,
+            "diffPp": -0.19016339869281085
+          },
+          {
+            "level": "light",
+            "widthCssPx": 81.584,
+            "observed": 0.005718954248366014,
+            "simulated": 0.006,
+            "diffPp": 0.028104575163398655
+          },
+          {
+            "level": "medium",
+            "widthCssPx": 33.993,
+            "observed": 0.2687908496732026,
+            "simulated": 0.2686,
+            "diffPp": -0.01908496732025977
+          },
+          {
+            "level": "medium",
+            "widthCssPx": 50.99,
+            "observed": 0.09068627450980393,
+            "simulated": 0.0887,
+            "diffPp": -0.19862745098039314
+          },
+          {
+            "level": "medium",
+            "widthCssPx": 81.584,
+            "observed": 0.010620915032679737,
+            "simulated": 0.0103,
+            "diffPp": -0.03209150326797371
+          },
+          {
+            "level": "strong",
+            "widthCssPx": 33.993,
+            "observed": 0.3856209150326797,
+            "simulated": 0.38425,
+            "diffPp": -0.13709150326797204
+          },
+          {
+            "level": "strong",
+            "widthCssPx": 50.99,
+            "observed": 0.1503267973856209,
+            "simulated": 0.1504,
+            "diffPp": 0.007320261437909759
+          },
+          {
+            "level": "strong",
+            "widthCssPx": 81.584,
+            "observed": 0.03921568627450982,
+            "simulated": 0.0393,
+            "diffPp": 0.008431372549018434
+          }
+        ],
+        "meanAbsDiffPp": 0.08288126361655773,
+        "offsetBiasAndAnisotropy": [
+          {
+            "level": "none",
+            "meanAlongCssPx": -1.447010348583876,
+            "meanAcrossCssPx": 0.06116775599128526,
+            "sdAlong": 9.423281628770402,
+            "sdAcross": 8.682931614355285,
+            "anisotropy": 1.0852649827612502
+          },
+          {
+            "level": "light",
+            "meanAlongCssPx": -1.3086911764705884,
+            "meanAcrossCssPx": -0.16247140522875794,
+            "sdAlong": 10.426685396300673,
+            "sdAcross": 9.634286218547969,
+            "anisotropy": 1.0822478344298279
+          },
+          {
+            "level": "medium",
+            "meanAlongCssPx": -1.5140659041394327,
+            "meanAcrossCssPx": 0.3709090413943353,
+            "sdAlong": 12.129642358724281,
+            "sdAcross": 11.513402983703262,
+            "anisotropy": 1.0535236520334847
+          },
+          {
+            "level": "strong",
+            "meanAlongCssPx": -2.526489106753813,
+            "meanAcrossCssPx": 0.07500190631808258,
+            "sdAlong": 14.416185310502364,
+            "sdAcross": 13.881785376211718,
+            "anisotropy": 1.0384964844080078
+          }
+        ],
+        "amplitude": "not evaluated: amplitude is not retained in the calibration (tables pool the three amplitudes)"
+      }
+    },
+    {
+      "id": "K6",
+      "kind": "empirical (held-out)",
+      "description": "Grouped 6-fold by participant (4 per fold): M1 vs B0 (pooled training rate) and B1 (training cell rate); leave-one-width-out; distribution radii; 90 % participant-bootstrap coverage.",
+      "status": "PARTIAL (coverage)",
+      "evidence": {
+        "maePp": {
+          "m1": 4.287461873638344,
+          "b0": 10.0864651416122,
+          "b1": 4.232026143790846
+        },
+        "criterionErrorVsBaselines": {
+          "rule": "M1 ≤ B0 and M1 ≤ B1 + 1.5 pp",
+          "pass": true
+        },
+        "leaveOneWidthOut": {
+          "predictWidthCssPx": 50.99,
+          "trainWidthsCssPx": [
+            33.993,
+            81.584
+          ],
+          "maePp": 4.58484477124183,
+          "rule": "≤ 5 pp",
+          "pass": true,
+          "cells": [
+            {
+              "fold": 0,
+              "level": "none",
+              "observed": 0.04901960784313726,
+              "predicted": 0.0142
+            },
+            {
+              "fold": 0,
+              "level": "light",
+              "observed": 0.09313725490196079,
+              "predicted": 0.02695
+            },
+            {
+              "fold": 0,
+              "level": "medium",
+              "observed": 0.22058823529411767,
+              "predicted": 0.07675
+            },
+            {
+              "fold": 0,
+              "level": "strong",
+              "observed": 0.22058823529411764,
+              "predicted": 0.14995
+            },
+            {
+              "fold": 1,
+              "level": "none",
+              "observed": 0.004901960784313725,
+              "predicted": 0.0254
+            },
+            {
+              "fold": 1,
+              "level": "light",
+              "observed": 0.004901960784313725,
+              "predicted": 0.0408
+            },
+            {
+              "fold": 1,
+              "level": "medium",
+              "observed": 0.029411764705882353,
+              "predicted": 0.1074
+            },
+            {
+              "fold": 1,
+              "level": "strong",
+              "observed": 0.07352941176470588,
+              "predicted": 0.2098
+            },
+            {
+              "fold": 2,
+              "level": "none",
+              "observed": 0.00980392156862745,
+              "predicted": 0.0246
+            },
+            {
+              "fold": 2,
+              "level": "light",
+              "observed": 0.0392156862745098,
+              "predicted": 0.0338
+            },
+            {
+              "fold": 2,
+              "level": "medium",
+              "observed": 0.08333333333333333,
+              "predicted": 0.09185
+            },
+            {
+              "fold": 2,
+              "level": "strong",
+              "observed": 0.14705882352941177,
+              "predicted": 0.18545
+            },
+            {
+              "fold": 3,
+              "level": "none",
+              "observed": 0.004901960784313725,
+              "predicted": 0.027
+            },
+            {
+              "fold": 3,
+              "level": "light",
+              "observed": 0.09803921568627452,
+              "predicted": 0.03035
+            },
+            {
+              "fold": 3,
+              "level": "medium",
+              "observed": 0.07352941176470588,
+              "predicted": 0.09285
+            },
+            {
+              "fold": 3,
+              "level": "strong",
+              "observed": 0.24509803921568624,
+              "predicted": 0.18905
+            },
+            {
+              "fold": 4,
+              "level": "none",
+              "observed": 0.014705882352941176,
+              "predicted": 0.02025
+            },
+            {
+              "fold": 4,
+              "level": "light",
+              "observed": 0.0196078431372549,
+              "predicted": 0.03595
+            },
+            {
+              "fold": 4,
+              "level": "medium",
+              "observed": 0.09313725490196079,
+              "predicted": 0.0959
+            },
+            {
+              "fold": 4,
+              "level": "strong",
+              "observed": 0.16176470588235292,
+              "predicted": 0.18995
+            },
+            {
+              "fold": 5,
+              "level": "none",
+              "observed": 0.029411764705882353,
+              "predicted": 0.02405
+            },
+            {
+              "fold": 5,
+              "level": "light",
+              "observed": 0.0196078431372549,
+              "predicted": 0.0443
+            },
+            {
+              "fold": 5,
+              "level": "medium",
+              "observed": 0.044117647058823525,
+              "predicted": 0.10015
+            },
+            {
+              "fold": 5,
+              "level": "strong",
+              "observed": 0.05392156862745098,
+              "predicted": 0.19695
+            }
+          ]
+        },
+        "distributionCheckMaePp": {
+          "r025W": 7.802287581699343,
+          "r05W": 4.2320261437908515,
+          "r075W": 1.552287581699347
+        },
+        "coverage90": {
+          "participantBootstrapOfTrainingMean": 0.4305555555555556,
+          "predictiveFourParticipant": 0.7361111111111112,
+          "failBelow": 0.8,
+          "pass": false
+        },
+        "note": "At measured widths M1 resamples the training offsets with scale 1, so its expected miss rate equals the participant-weighted training cell rate; with equal trials per participant this is B1. Agreement with B1 is therefore expected, not evidence. The interpolation test is the leave-one-width-out row.",
+        "cells": 72
+      }
+    },
+    {
+      "id": "K7",
+      "kind": "empirical",
+      "description": "≥ 3 layout pairs where both layouts meet SC 2.5.8 geometry yet wrong-activation rates have non-overlapping 95 % participant-bootstrap intervals (M1, strong).",
+      "status": "PASS",
+      "evidence": {
+        "level": "strong",
+        "trialsPerLayout": 2000,
+        "bootstrapReplicates": 200,
+        "pairsPassing": 5,
+        "rows": [
+          {
+            "name": "stacked 44px, gap 8 vs 24",
+            "a": {
+              "rate": 0.00911854103343465,
+              "k": 9,
+              "n": 987,
+              "pbLower": 0.004052684903748734,
+              "pbUpper": 0.02330293819655522,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.002026342451874367,
+              "k": 2,
+              "n": 987,
+              "pbLower": 0,
+              "pbUpper": 0.0060790273556231,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": false
+          },
+          {
+            "name": "stacked 44px vs 56px tall, gap 8",
+            "a": {
+              "rate": 0.00911854103343465,
+              "k": 9,
+              "n": 987,
+              "pbLower": 0.004052684903748734,
+              "pbUpper": 0.02330293819655522,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.00303951367781155,
+              "k": 3,
+              "n": 987,
+              "pbLower": 0.0010131712259371835,
+              "pbUpper": 0.0121580547112462,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": false
+          },
+          {
+            "name": "stacked gap 4 vs 16",
+            "a": {
+              "rate": 0.020263424518743668,
+              "k": 20,
+              "n": 987,
+              "pbLower": 0.00911854103343465,
+              "pbUpper": 0.0364741641337386,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.002026342451874367,
+              "k": 2,
+              "n": 987,
+              "pbLower": 0,
+              "pbUpper": 0.008105369807497468,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": true
+          },
+          {
+            "name": "squares 44, gap 0 vs 8",
+            "a": {
+              "rate": 0.04559270516717325,
+              "k": 45,
+              "n": 987,
+              "pbLower": 0.02330293819655522,
+              "pbUpper": 0.0547112462006079,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.0121580547112462,
+              "k": 12,
+              "n": 987,
+              "pbLower": 0.005065856129685917,
+              "pbUpper": 0.02330293819655522,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": false
+          },
+          {
+            "name": "squares 44, gap 8 vs 24",
+            "a": {
+              "rate": 0.0121580547112462,
+              "k": 12,
+              "n": 987,
+              "pbLower": 0.005065856129685917,
+              "pbUpper": 0.02330293819655522,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.005065856129685917,
+              "k": 5,
+              "n": 987,
+              "pbLower": 0,
+              "pbUpper": 0.0060790273556231,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": false
+          },
+          {
+            "name": "squares 32 vs 48, gap 4",
+            "a": {
+              "rate": 0.037487335359675786,
+              "k": 37,
+              "n": 987,
+              "pbLower": 0.030395136778115502,
+              "pbUpper": 0.06382978723404255,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.015197568389057751,
+              "k": 15,
+              "n": 987,
+              "pbLower": 0.0070921985815602835,
+              "pbUpper": 0.02634245187436677,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": true
+          },
+          {
+            "name": "squares 24, gap 0 vs 12",
+            "a": {
+              "rate": 0.10435663627152988,
+              "k": 103,
+              "n": 987,
+              "pbLower": 0.08814589665653495,
+              "pbUpper": 0.12462006079027356,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.016210739614994935,
+              "k": 16,
+              "n": 987,
+              "pbLower": 0.011144883485309016,
+              "pbUpper": 0.03242147922998987,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": true
+          },
+          {
+            "name": "squares 36, gap 2 vs 10",
+            "a": {
+              "rate": 0.0425531914893617,
+              "k": 42,
+              "n": 987,
+              "pbLower": 0.034447821681864235,
+              "pbUpper": 0.0668693009118541,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.010131712259371834,
+              "k": 10,
+              "n": 987,
+              "pbLower": 0.005065856129685917,
+              "pbUpper": 0.022289766970618033,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": true
+          },
+          {
+            "name": "squares 40, gap 4 vs 6",
+            "a": {
+              "rate": 0.02330293819655522,
+              "k": 23,
+              "n": 987,
+              "pbLower": 0.020263424518743668,
+              "pbUpper": 0.04559270516717325,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.016210739614994935,
+              "k": 16,
+              "n": 987,
+              "pbLower": 0.0121580547112462,
+              "pbUpper": 0.03343465045592705,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": false
+          },
+          {
+            "name": "squares 56, gap 0 vs 4",
+            "a": {
+              "rate": 0.016210739614994935,
+              "k": 16,
+              "n": 987,
+              "pbLower": 0.008105369807497468,
+              "pbUpper": 0.029381965552178316,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.0121580547112462,
+              "k": 12,
+              "n": 987,
+              "pbLower": 0.004052684903748734,
+              "pbUpper": 0.022289766970618033,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": false
+          },
+          {
+            "name": "stacked 44 vs 48 tall, gap 12",
+            "a": {
+              "rate": 0.00303951367781155,
+              "k": 3,
+              "n": 987,
+              "pbLower": 0.0010131712259371835,
+              "pbUpper": 0.013171225937183385,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.00303951367781155,
+              "k": 3,
+              "n": 987,
+              "pbLower": 0.0010131712259371835,
+              "pbUpper": 0.010131712259371834,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": false
+          },
+          {
+            "name": "squares 28, gap 4 vs 20",
+            "a": {
+              "rate": 0.0547112462006079,
+              "k": 54,
+              "n": 987,
+              "pbLower": 0.03951367781155015,
+              "pbUpper": 0.07497467071935157,
+              "geometryAllPass": true
+            },
+            "b": {
+              "rate": 0.004052684903748734,
+              "k": 4,
+              "n": 987,
+              "pbLower": 0,
+              "pbUpper": 0.010131712259371834,
+              "geometryAllPass": true
+            },
+            "bothPassGeometry": true,
+            "separated": true
+          }
+        ],
+        "undersizedIsolatedTarget": {
+          "diameterCssPx": 24,
+          "miss": 0.59875,
+          "wrong": 0
+        },
+        "caveat": "Shows additional information, not additional validity: the dataset has no ground truth for wrong-target rates; A3 and A4 are untested, and widths below 34 CSS px are extrapolated."
+      }
+    },
+    {
+      "id": "K2/K8-M1",
+      "kind": "invariant + expectation",
+      "description": "M1: identical hash on rerun; identical layouts → paired difference 0; A/A over 200 seed pairs excludes 0 in ≤ ~10 %.",
+      "status": "PASS",
+      "evidence": {
+        "resultHash": "b0f0dfd5d75fae15f38b977ff4b95c0c20c5dd2f3e4ff22db1c3aaa5251659b6",
+        "pairedZero": 0,
+        "aaExcludesZero": 8,
+        "aaFraction": 0.04
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "dialog": {
+    "agreement": "98.75%",
+    "detail": "23,700 of 24,000 grid points",
+    "firstDisagreements": [
+      "(28.5, 132.5) geometric=none dom=delete",
+      "(30.5, 132.5) geometric=none dom=delete",
+      "(32.5, 132.5) geometric=none dom=delete",
+      "(34.5, 132.5) geometric=none dom=delete",
+      "(36.5, 132.5) geometric=none dom=delete",
+      "(38.5, 132.5) geometric=none dom=delete"
+    ]
+  },
+  "toolbar": {
+    "agreement": "98.79%",
+    "detail": "14,275 of 14,450 grid points",
+    "firstDisagreements": [
+      "(22.5, 16.5) geometric=none dom=bold",
+      "(24.5, 16.5) geometric=none dom=bold",
+      "(26.5, 16.5) geometric=none dom=bold",
+      "(28.5, 16.5) geometric=none dom=bold",
+      "(30.5, 16.5) geometric=none dom=bold",
+      "(32.5, 16.5) geometric=none dom=bold"
+    ]
+  },
+  "list": {
+    "agreement": "99.67%",
+    "detail": "16,096 of 16,150 grid points",
+    "firstDisagreements": [
+      "(16.5, 18.5) geometric=none dom=open-1",
+      "(18.5, 18.5) geometric=none dom=open-1",
+      "(278.5, 18.5) geometric=none dom=open-1",
+      "(14.5, 20.5) geometric=none dom=open-1",
+      "(12.5, 22.5) geometric=none dom=open-1",
+      "(282.5, 22.5) geometric=none dom=open-1"
+    ]
+  },
+  "settings": {
+    "agreement": "99.81%",
+    "detail": "46,391 of 46,480 grid points",
+    "firstDisagreements": [
+      "(24.5, 98.5) geometric=none dom=notifications",
+      "(26.5, 98.5) geometric=none dom=notifications",
+      "(306.5, 98.5) geometric=none dom=notifications",
+      "(20.5, 100.5) geometric=none dom=notifications",
+      "(22.5, 100.5) geometric=none dom=notifications",
+      "(310.5, 100.5) geometric=none dom=notifications"
+    ]
+  }
+}

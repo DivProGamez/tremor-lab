@@ -1,0 +1,32 @@
+{
+  "dialog-w1": {
+    "snapshotHash": "60de4c6f6066e6a1f955b6355135c80b20417c34c996f0227669708db0101030",
+    "resultHash": "5f986fdd89679192ab80eb8761540eea196e1915854f6ea23fb8cd61daadd481",
+    "nodeReplay": "5f986fdd89679192ab80eb8761540eea196e1915854f6ea23fb8cd61daadd481"
+  },
+  "toolbar-w1": {
+    "snapshotHash": "372bb3974cfe2ef4be62bf6fef189caeb80dbd7f59f883e2862b81318453c993",
+    "resultHash": "afda2a2dcea07622f5838e9504892eac862190a8faf2a6f2f4359ef1d38eebee",
+    "nodeReplay": "afda2a2dcea07622f5838e9504892eac862190a8faf2a6f2f4359ef1d38eebee"
+  },
+  "list-w1": {
+    "snapshotHash": "d239a37dd70fd8835f123935e317693d3f662188d369cad6113c8862f2ac8a35",
+    "resultHash": "6c6e97c348413aa55e7259b36d9c93f720d614f728e798e23115f5d51ebfea9a",
+    "nodeReplay": "6c6e97c348413aa55e7259b36d9c93f720d614f728e798e23115f5d51ebfea9a"
+  },
+  "settings-w1": {
+    "snapshotHash": "c59966cd3976213bc44a370cc5666d30758dc2b5fb7595dd1acd60af011b81dc",
+    "resultHash": "02559f16b80f7664db16824dd7f8327c481ef1a9c6b131fe216e208ab4c8a1e0",
+    "nodeReplay": "02559f16b80f7664db16824dd7f8327c481ef1a9c6b131fe216e208ab4c8a1e0"
+  },
+  "dialog-m1": {
+    "snapshotHash": "60de4c6f6066e6a1f955b6355135c80b20417c34c996f0227669708db0101030",
+    "resultHash": "5ca8e9da5addd4c9f18132848d4562c52d9f5f83c6adfc30d25237dbb4e599fa",
+    "nodeReplay": "5ca8e9da5addd4c9f18132848d4562c52d9f5f83c6adfc30d25237dbb4e599fa"
+  },
+  "settings-m1": {
+    "snapshotHash": "c59966cd3976213bc44a370cc5666d30758dc2b5fb7595dd1acd60af011b81dc",
+    "resultHash": "a98e89270c28fb76013826445aea9b4e39f656c33ae66663be072baf7d577b35",
+    "nodeReplay": "a98e89270c28fb76013826445aea9b4e39f656c33ae66663be072baf7d577b35"
+  }
+}

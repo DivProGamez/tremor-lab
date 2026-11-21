@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ok 1 [chromium] › tests\playwright\screenshots.spec.ts:23:3 › screenshots 1920x1080 (16.4s)
+  ok 2 [chromium] › tests\playwright\screenshots.spec.ts:23:3 › screenshots 1440x900 (15.8s)
+  ok 3 [chromium] › tests\playwright\screenshots.spec.ts:23:3 › screenshots 1280x720 (15.6s)
+  ok 4 [chromium] › tests\playwright\screenshots.spec.ts:23:3 › screenshots 390x844 (16.2s)
+
+  4 passed (1.1m)

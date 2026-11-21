@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "End-of-session claims and tests check",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "echo \"=== Tremor Lab: claims check ===\" ; node -e \"const fs=require('fs');const forbidden=['predicts','diagnoses','patients','Parkinson','WCAG compliant','WCAG certified','validated','confirmed','proven','risk score'];let issues=[];const targets=['docs','src/ui','README.md'];function scan(p){if(!fs.existsSync(p))return;const s=fs.statSync(p);if(s.isFile()){const lines=fs.readFileSync(p,'utf8').split('\\n');lines.forEach((l,i)=>{forbidden.forEach(t=>{if(l.toLowerCase().includes(t.toLowerCase()))issues.push(p+':'+(i+1)+': \\\"'+t+'\\\"');});});}else{for(const e of fs.readdirSync(p)){const fp=p+'/'+e;if(fs.existsSync(fp)&&fs.statSync(fp).isFile()&&/\\.(md|tsx?|html)$/.test(fp))scan(fp);}}}targets.forEach(scan);if(issues.length){console.log('FORBIDDEN CLAIMS:');issues.forEach(i=>console.log('  '+i));}else{console.log('No forbidden claims found.');}\" 2>&1 ; echo \"\" ; echo \"=== Engine tests ===\" ; npx vitest run src/engine tests/engine 2>&1 | tail -20",
+        "timeout": 90
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Dataset: must be downloaded manually; never commit raw data
+data/raw/
+
+# Generated artifacts (committed after they are produced)
+# data/calibration.json is committed; do not ignore it
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+*.swp
+
+# Local agent settings (may hold personal permissions)
+.claude/settings.local.json

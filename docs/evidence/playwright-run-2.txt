@@ -1,0 +1,146 @@
+
+Running 36 tests using 1 worker
+
+  ok  1 [chromium] › tests\playwright\flow.spec.ts:10:1 › initial load shows the real specimen, a Run button and no numbers (737ms)
+  ok  2 [chromium] › tests\playwright\flow.spec.ts:19:1 › full flow with zero input events reaching the specimen (3.5s)
+  ok  3 [chromium] › tests\playwright\flow.spec.ts:62:1 › tampered evidence is reported as a replay mismatch (2.6s)
+  x   4 [chromium] › tests\playwright\flow.spec.ts:76:1 › sessions persist, replay verifies and delete asks for confirmation (7.2s)
+  ok  5 [chromium] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — dialog (1.3s)
+  ok  6 [chromium] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — toolbar (1.0s)
+  ok  7 [chromium] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — list (1.2s)
+  ok  8 [chromium] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — settings (1.9s)
+  ok  9 [chromium] › tests\playwright\oracle-a11y.spec.ts:28:1 › keyboard only: reach Run, run, and move through the confusion matrix (2.1s)
+  ok 10 [chromium] › tests\playwright\oracle-a11y.spec.ts:50:1 › axe: no serious or critical violations on each route (16.9s)
+  ok 11 [chromium] › tests\playwright\oracle-a11y.spec.ts:67:1 › reduced motion: results appear without animation (777ms)
+  ok 12 [chromium] › tests\playwright\oracle-a11y.spec.ts:74:1 › narrow viewport (≈200% zoom at 1280 px): no horizontal page overflow, bench first (1.5s)
+  ok 13 [firefox] › tests\playwright\flow.spec.ts:10:1 › initial load shows the real specimen, a Run button and no numbers (4.2s)
+  ok 14 [firefox] › tests\playwright\flow.spec.ts:19:1 › full flow with zero input events reaching the specimen (8.3s)
+  ok 15 [firefox] › tests\playwright\flow.spec.ts:62:1 › tampered evidence is reported as a replay mismatch (5.5s)
+  x  16 [firefox] › tests\playwright\flow.spec.ts:76:1 › sessions persist, replay verifies and delete asks for confirmation (11.2s)
+  ok 17 [firefox] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — dialog (5.5s)
+  ok 18 [firefox] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — toolbar (3.8s)
+  ok 19 [firefox] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — list (3.9s)
+  ok 20 [firefox] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — settings (5.5s)
+  ok 21 [firefox] › tests\playwright\oracle-a11y.spec.ts:28:1 › keyboard only: reach Run, run, and move through the confusion matrix (7.2s)
+  -  22 [firefox] › tests\playwright\oracle-a11y.spec.ts:50:1 › axe: no serious or critical violations on each route
+  ok 23 [firefox] › tests\playwright\oracle-a11y.spec.ts:67:1 › reduced motion: results appear without animation (3.2s)
+  ok 24 [firefox] › tests\playwright\oracle-a11y.spec.ts:74:1 › narrow viewport (≈200% zoom at 1280 px): no horizontal page overflow, bench first (4.6s)
+  ok 25 [webkit] › tests\playwright\flow.spec.ts:10:1 › initial load shows the real specimen, a Run button and no numbers (1.9s)
+  ok 26 [webkit] › tests\playwright\flow.spec.ts:19:1 › full flow with zero input events reaching the specimen (8.8s)
+  ok 27 [webkit] › tests\playwright\flow.spec.ts:62:1 › tampered evidence is reported as a replay mismatch (5.2s)
+  x  28 [webkit] › tests\playwright\flow.spec.ts:76:1 › sessions persist, replay verifies and delete asks for confirmation (10.5s)
+  ok 29 [webkit] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — dialog (3.2s)
+  ok 30 [webkit] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — toolbar (3.8s)
+  ok 31 [webkit] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — list (3.5s)
+  ok 32 [webkit] › tests\playwright\oracle-a11y.spec.ts:11:3 › oracle: geometric classifier vs elementFromPoint — settings (5.1s)
+  -  33 [webkit] › tests\playwright\oracle-a11y.spec.ts:28:1 › keyboard only: reach Run, run, and move through the confusion matrix
+  -  34 [webkit] › tests\playwright\oracle-a11y.spec.ts:50:1 › axe: no serious or critical violations on each route
+  ok 35 [webkit] › tests\playwright\oracle-a11y.spec.ts:67:1 › reduced motion: results appear without animation (2.9s)
+  ok 36 [webkit] › tests\playwright\oracle-a11y.spec.ts:74:1 › narrow viewport (≈200% zoom at 1280 px): no horizontal page overflow, bench first (2.9s)
+
+
+  1) [chromium] › tests\playwright\flow.spec.ts:76:1 › sessions persist, replay verifies and delete asks for confirmation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: /Delete S-0001/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: /Delete S-0001/ }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: /Delete S-0001/ })
+
+
+      84 |   await expect(page.locator('.badge', { hasText: 'replay verified' }).first()).toBeVisible()
+      85 |   await page.getByRole('button', { name: 'Delete S-0001' }).click()
+    > 86 |   await expect(page.getByRole('dialog', { name: /Delete S-0001/ })).toBeVisible()
+         |                                                                     ^
+      87 |   await page.getByRole('button', { name: 'Delete session' }).click()
+      88 |   await expect(page.getByText('No sessions yet')).toBeVisible()
+      89 | })
+        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:86:69
+
+    Error Context: test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [firefox] › tests\playwright\flow.spec.ts:76:1 › sessions persist, replay verifies and delete asks for confirmation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: /Delete S-0001/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: /Delete S-0001/ }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: /Delete S-0001/ })
+
+
+      84 |   await expect(page.locator('.badge', { hasText: 'replay verified' }).first()).toBeVisible()
+      85 |   await page.getByRole('button', { name: 'Delete S-0001' }).click()
+    > 86 |   await expect(page.getByRole('dialog', { name: /Delete S-0001/ })).toBeVisible()
+         |                                                                     ^
+      87 |   await page.getByRole('button', { name: 'Delete session' }).click()
+      88 |   await expect(page.getByText('No sessions yet')).toBeVisible()
+      89 | })
+        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:86:69
+
+    Error Context: test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-firefox\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [webkit] › tests\playwright\flow.spec.ts:76:1 › sessions persist, replay verifies and delete asks for confirmation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: /Delete S-0001/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: /Delete S-0001/ }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: /Delete S-0001/ })
+
+
+      84 |   await expect(page.locator('.badge', { hasText: 'replay verified' }).first()).toBeVisible()
+      85 |   await page.getByRole('button', { name: 'Delete S-0001' }).click()
+    > 86 |   await expect(page.getByRole('dialog', { name: /Delete S-0001/ })).toBeVisible()
+         |                                                                     ^
+      87 |   await page.getByRole('button', { name: 'Delete session' }).click()
+      88 |   await expect(page.getByText('No sessions yet')).toBeVisible()
+      89 | })
+        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:86:69
+
+    Error Context: test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-webkit\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-webkit\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-webkit\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › tests\playwright\flow.spec.ts:76:1 › sessions persist, replay verifies and delete asks for confirmation 
+    [firefox] › tests\playwright\flow.spec.ts:76:1 › sessions persist, replay verifies and delete asks for confirmation 
+    [webkit] › tests\playwright\flow.spec.ts:76:1 › sessions persist, replay verifies and delete asks for confirmation 
+  3 skipped
+  30 passed (2.7m)

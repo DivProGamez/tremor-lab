@@ -1,0 +1,31 @@
+
+ RUN  v2.1.9 C:/Users/WorkFire/Desktop/Kiro Projects Ai/Tremor Lab
+
+ ✓ |engine| src/engine/classify/classify.test.ts (15 tests) 8ms
+ ✓ |engine| src/engine/geometry/geometry.test.ts (30 tests) 10ms
+ ✓ |engine| src/engine/stats/stats.test.ts (18 tests) 12ms
+ ✓ |engine| tools/ingest/ingest-zip.test.ts (10 tests) 24ms
+ ✓ |engine| src/engine/rng/rng.test.ts (16 tests) 291ms
+ ✓ |engine| src/engine/model/m1.test.ts (7 tests) 89ms
+ ✓ |engine| src/engine/experiment/experiment.test.ts (12 tests) 213ms
+ ✓ |engine| src/engine/repair/repair.test.ts (8 tests) 11ms
+ ✓ |engine| tests/engine/classify.property.test.ts (5 tests) 30ms
+ ✓ |engine| tests/engine/experiment.property.test.ts (6 tests) 481ms
+ ✓ |engine| src/engine/rng/philox.test.ts (8 tests) 28ms
+ ✓ |engine| tests/engine/dom-free.test.ts (7 tests) 5ms
+ ✓ |engine| src/engine/stats/paired.test.ts (6 tests) 435ms
+ ✓ |engine| tools/ingest/ingest.test.ts (7 tests) 6ms
+ ✓ |engine| tests/engine/stats.property.test.ts (6 tests) 17ms
+ ✓ |engine| src/engine/evidence/evidence.test.ts (4 tests) 49ms
+ ✓ |engine| src/engine/model/model.test.ts (5 tests) 5ms
+ ✓ |engine| tests/engine/rng.property.test.ts (6 tests) 36ms
+ ✓ |engine| src/engine/wcag/wcag.test.ts (5 tests) 6ms
+ ✓ |engine| src/engine/hash/sha256.test.ts (7 tests) 8ms
+ ✓ |engine| src/engine/layouts/fixtures.test.ts (1 test) 4ms
+ ✓ |ui| tests/ui/science.test.tsx (3 tests) 98ms
+
+ Test Files  22 passed (22)
+      Tests  192 passed (192)
+   Start at  12:50:42
+   Duration  5.93s (transform 886ms, setup 0ms, collect 4.73s, tests 1.86s, environment 1.48s, prepare 4.17s)
+

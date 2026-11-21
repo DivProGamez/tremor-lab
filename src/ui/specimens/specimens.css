@@ -1,0 +1,63 @@
+/*
+ * Specimen styles (Opus). Every box that carries a control has explicit CSS px
+ * sizes and fixed-height text blocks so geometry does not depend on font
+ * metrics: the snapshot hash is then identical in Chromium, Firefox and WebKit.
+ */
+
+.tl-specimen { position: relative; font-family: var(--font-ui); color: #eaf4ff; line-height: 20px; }
+.tl-specimen * { box-sizing: border-box; }
+.tl-specimen button { font: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* ---- dialog / action sheet: 320 × 300 */
+.tl-specimen-dialog { width: 320px; height: 300px; }
+.tl-sheet { position: absolute; inset: 0; padding: 14px 20px 20px; border-radius: 22px; background: linear-gradient(180deg, #14283f, #0d1b2d); border: 1px solid #2b4d6c; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+.tl-sheet-grip { width: 40px; height: 4px; border-radius: 4px; background: #3a5a78; margin: 0 auto 14px; }
+.tl-sheet-title { height: 28px; font-size: 19px; font-weight: 800; line-height: 28px; white-space: nowrap; overflow: hidden; }
+.tl-sheet-body { height: 60px; margin-top: 6px; font-size: 13.5px; line-height: 20px; color: #b4c7d8; overflow: hidden; }
+.tl-actions { position: absolute; left: 20px; right: 20px; top: 132px; display: flex; flex-direction: column; gap: 8px; }
+.tl-btn {
+  min-height: 44px; height: auto; padding: 0 12px; line-height: 20px; border-radius: 12px; border: 1px solid #39607f;
+  background: #17324c; color: #e7f3ff; font-weight: 700; font-size: 15px; flex: 1 1 0; display: flex; align-items: center; justify-content: center;
+  white-space: nowrap; overflow: hidden;
+}
+.tl-btn-danger { background: linear-gradient(180deg, #c8364f, #a52740); border-color: #ff7188; color: #fff; }
+.tl-btn-save { background: linear-gradient(180deg, #13b3ad, #0c8a87); border-color: #2fe6df; color: #03201e; }
+
+/* ---- toolbar: 340 × 170 */
+.tl-specimen-toolbar { width: 340px; height: 170px; }
+.tl-doc { position: absolute; inset: 0; border-radius: 16px; background: #0f2135; border: 1px solid #2b4d6c; padding: 16px; }
+.tl-toolbar { display: flex; flex-direction: row; gap: 4px; height: auto; padding: 0; }
+.tl-icon-btn { min-width: 32px; min-height: 32px; width: auto; height: auto; padding: 0; border-radius: 8px; border: 1px solid #36597a; background: #16304a; color: #d7e9f8; display: grid; place-items: center; }
+.tl-icon-danger { color: #ff8b9e; border-color: #8a3a4c; }
+.tl-doc-lines { position: absolute; left: 16px; right: 16px; top: 72px; display: flex; flex-direction: column; gap: 12px; }
+.tl-doc-lines span { display: block; height: 8px; border-radius: 4px; background: #1f3a55; }
+
+/* ---- list rows: 340 × 190 */
+.tl-specimen-list { width: 340px; height: 190px; }
+.tl-list { position: absolute; left: 12px; right: 12px; top: 18px; display: flex; flex-direction: column; gap: 2px; }
+.tl-row { display: flex; flex-direction: row; gap: 4px; align-items: center; height: auto; }
+.tl-row-open { flex: 1 1 0; min-height: 48px; padding: 0 12px; display: flex; align-items: center; gap: 10px; text-align: left; border-radius: 10px; border: 1px solid #2b4d6c; background: #10243a; color: #e3f1fd; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.tl-row-delete { min-width: 40px; min-height: 40px; padding: 0; border-radius: 10px; border: 1px solid #8a3a4c; background: #2a1622; color: #ff8b9e; display: grid; place-items: center; flex: none; }
+
+/* ---- phone settings: 332 × 560 */
+.tl-specimen-settings { width: 332px; height: 560px; }
+.tl-phone { position: absolute; inset: 0; border-radius: 34px; border: 2px solid #2fe6df; background: linear-gradient(180deg, #0b1c2e, #091726); box-shadow: 0 0 30px rgba(22,224,221,.18), inset 0 0 0 6px #071320; padding: 18px 16px; }
+.tl-phone-status { height: 20px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; padding: 0 10px; }
+.tl-phone-dots { width: 54px; height: 10px; border-radius: 5px; background: #2b4d6c; margin-top: 5px; }
+.tl-phone-head { height: 40px; margin-top: 8px; display: flex; align-items: center; justify-content: center; position: relative; font-size: 17px; font-weight: 800; }
+.tl-phone-head svg { position: absolute; left: 8px; color: #8fb0c9; }
+.tl-settings-list { position: absolute; left: 16px; right: 16px; top: 96px; display: flex; flex-direction: column; gap: 6px; }
+.tl-setting-row, .tl-setting-static {
+  min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 12px;
+  border: 1px solid #2f8f93; background: rgba(15, 50, 62, .55); color: #e7f6ff; font-size: 14px; font-weight: 600; text-align: left; width: 100%;
+  white-space: nowrap; overflow: hidden;
+}
+.tl-setting-static { height: 44px; }
+.tl-setting-row .tl-chev { margin-left: auto; color: #8fb0c9; }
+.tl-setting-danger { border-color: #c94a63; background: rgba(80, 22, 38, .55); color: #ffd6de; }
+.tl-switch { margin-left: auto; width: 48px; height: 28px; padding: 0; border-radius: 14px; border: 1px solid #3a6a8a; background: #1b3350; position: relative; flex: none; }
+.tl-switch-on { background: #13b3ad; border-color: #2fe6df; }
+.tl-switch-knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #f2f8ff; }
+.tl-switch-on .tl-switch-knob { left: 23px; }
+.tl-phone-actions { position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; flex-direction: row; gap: 8px; }
+.tl-btn-half { flex: 1 1 0; }
