@@ -2,9 +2,9 @@
 
 You are **Claude Opus**, continuing my EXISTING **Tremor Lab** project for **Kiroween 2026 — Frankenstein category**.
 
-**Windows workspace:** `C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab`
+**Windows workspace:** `C:\Users\<user>\Desktop\Kiro Projects Ai\Tremor Lab`
 
-**APPROVED VISUAL REFERENCES:** `C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\Screen App`
+**APPROVED VISUAL REFERENCES:** `C:\Users\<user>\Desktop\Kiro Projects Ai\Tremor Lab\Screen App`
 
 **MISSION:** Finish the complete, professionally designed, scientifically honest, genuinely functional application, preserving Fable's planning and Kiro's authentic implementation. **Do the implementation, testing, debugging, evidence collection, documentation and handoff; do not stop after another plan.** Work in the existing workspace; do not create a separate replacement project.
 

@@ -60,7 +60,7 @@ Running 36 tests using 1 worker
       87 |   await page.getByRole('button', { name: 'Delete session' }).click()
       88 |   await expect(page.getByText('No sessions yet')).toBeVisible()
       89 | })
-        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:86:69
+        at C:\Users\<user>\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:86:69
 
     Error Context: test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-chromium\error-context.md
 
@@ -93,7 +93,7 @@ Running 36 tests using 1 worker
       87 |   await page.getByRole('button', { name: 'Delete session' }).click()
       88 |   await expect(page.getByText('No sessions yet')).toBeVisible()
       89 | })
-        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:86:69
+        at C:\Users\<user>\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:86:69
 
     Error Context: test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-firefox\error-context.md
 
@@ -126,7 +126,7 @@ Running 36 tests using 1 worker
       87 |   await page.getByRole('button', { name: 'Delete session' }).click()
       88 |   await expect(page.getByText('No sessions yet')).toBeVisible()
       89 | })
-        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:86:69
+        at C:\Users\<user>\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:86:69
 
     Error Context: test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-webkit\error-context.md
 

@@ -1,5 +1,5 @@
 
- RUN  v2.1.9 C:/Users/WorkFire/Desktop/Kiro Projects Ai/Tremor Lab
+ RUN  v2.1.9 <repo>
 
  ✓ |engine| src/engine/classify/classify.test.ts (15 tests) 8ms
  ✓ |engine| src/engine/geometry/geometry.test.ts (30 tests) 10ms

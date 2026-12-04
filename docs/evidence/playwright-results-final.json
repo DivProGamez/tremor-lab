@@ -2,12 +2,12 @@
   "config": {
     "argv": [
       "C:\\Program Files\\nodejs\\node.exe",
-      "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\node_modules\\@playwright\\test\\cli.js",
+      "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\node_modules\\@playwright\\test\\cli.js",
       "test",
       "--grep-invert",
       "screenshots"
     ],
-    "configFile": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\playwright.config.ts",
+    "configFile": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\playwright.config.ts",
     "rootDir": "<repo>/tests/playwright",
     "failOnFlakyTests": false,
     "forbidOnly": false,
@@ -76,15 +76,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\test-results",
+        "outputDir": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "chromium",
-        "testDir": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
-        "snapshotDir": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
+        "testDir": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
+        "snapshotDir": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 90000,
@@ -112,15 +112,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\test-results",
+        "outputDir": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "firefox",
-        "testDir": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
-        "snapshotDir": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
+        "testDir": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
+        "snapshotDir": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 90000,
@@ -148,15 +148,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\test-results",
+        "outputDir": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "webkit",
-        "testDir": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
-        "snapshotDir": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
+        "testDir": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
+        "snapshotDir": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 90000,
@@ -1413,7 +1413,7 @@
                   "type": "skip",
                   "description": "WebKit does not Tab to buttons by default (macOS \"Full Keyboard Access\" off); covered in Chromium/Firefox.",
                   "location": {
-                    "file": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
+                    "file": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
                     "line": 29,
                     "column": 8
                   }
@@ -1438,7 +1438,7 @@
                       "type": "skip",
                       "description": "WebKit does not Tab to buttons by default (macOS \"Full Keyboard Access\" off); covered in Chromium/Firefox.",
                       "location": {
-                        "file": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
+                        "file": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
                         "line": 29,
                         "column": 8
                       }
@@ -1490,7 +1490,7 @@
                   "type": "skip",
                   "description": "axe scan run once, in Chromium",
                   "location": {
-                    "file": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
+                    "file": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
                     "line": 51,
                     "column": 8
                   }
@@ -1515,7 +1515,7 @@
                       "type": "skip",
                       "description": "axe scan run once, in Chromium",
                       "location": {
-                        "file": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
+                        "file": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
                         "line": 51,
                         "column": 8
                       }
@@ -1533,7 +1533,7 @@
                   "type": "skip",
                   "description": "axe scan run once, in Chromium",
                   "location": {
-                    "file": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
+                    "file": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
                     "line": 51,
                     "column": 8
                   }
@@ -1558,7 +1558,7 @@
                       "type": "skip",
                       "description": "axe scan run once, in Chromium",
                       "location": {
-                        "file": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
+                        "file": "C:\\Users\\<user>\\Desktop\\Kiro Projects Ai\\Tremor Lab\\tests\\playwright\\oracle-a11y.spec.ts",
                         "line": 51,
                         "column": 8
                       }

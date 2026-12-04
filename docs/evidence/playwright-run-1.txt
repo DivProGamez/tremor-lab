@@ -74,7 +74,7 @@ Running 48 tests using 1 worker
       85 |   await page.getByRole('button', { name: 'Delete S-0001' }).click()
       86 |   await expect(page.getByRole('dialog', { name: /Delete S-0001/ })).toBeVisible()
       87 |   await page.getByRole('button', { name: 'Delete session' }).click()
-        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:84:59
+        at C:\Users\<user>\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:84:59
 
     Error Context: test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-chromium\error-context.md
 
@@ -100,7 +100,7 @@ Running 48 tests using 1 worker
       24 |   })
       25 | }
       26 |
-        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\oracle-a11y.spec.ts:23:17
+        at C:\Users\<user>\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\oracle-a11y.spec.ts:23:17
 
     Error Context: test-results\oracle-a11y-oracle-geometr-a7f6e-elementFromPoint-—-settings-chromium\error-context.md
 
@@ -135,7 +135,7 @@ Running 48 tests using 1 worker
       85 |   await page.getByRole('button', { name: 'Delete S-0001' }).click()
       86 |   await expect(page.getByRole('dialog', { name: /Delete S-0001/ })).toBeVisible()
       87 |   await page.getByRole('button', { name: 'Delete session' }).click()
-        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:84:59
+        at C:\Users\<user>\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:84:59
 
     Error Context: test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-firefox\error-context.md
 
@@ -161,7 +161,7 @@ Running 48 tests using 1 worker
       24 |   })
       25 | }
       26 |
-        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\oracle-a11y.spec.ts:23:17
+        at C:\Users\<user>\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\oracle-a11y.spec.ts:23:17
 
     Error Context: test-results\oracle-a11y-oracle-geometr-a7f6e-elementFromPoint-—-settings-firefox\error-context.md
 
@@ -196,7 +196,7 @@ Running 48 tests using 1 worker
       85 |   await page.getByRole('button', { name: 'Delete S-0001' }).click()
       86 |   await expect(page.getByRole('dialog', { name: /Delete S-0001/ })).toBeVisible()
       87 |   await page.getByRole('button', { name: 'Delete session' }).click()
-        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:84:59
+        at C:\Users\<user>\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\flow.spec.ts:84:59
 
     Error Context: test-results\flow-sessions-persist-repl-08e62-elete-asks-for-confirmation-webkit\error-context.md
 
@@ -222,7 +222,7 @@ Running 48 tests using 1 worker
       24 |   })
       25 | }
       26 |
-        at C:\Users\WorkFire\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\oracle-a11y.spec.ts:23:17
+        at C:\Users\<user>\Desktop\Kiro Projects Ai\Tremor Lab\tests\playwright\oracle-a11y.spec.ts:23:17
 
     Error Context: test-results\oracle-a11y-oracle-geometr-a7f6e-elementFromPoint-—-settings-webkit\error-context.md
 
