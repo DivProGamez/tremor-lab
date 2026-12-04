@@ -21,3 +21,11 @@ Thumbs.db
 
 # Local agent settings (may hold personal permissions)
 .claude/settings.local.json
+
+# Local tool configuration, AI-generated reference mockups (rights unconfirmed), media
+.claude/
+/Screen App/
+*.mp4
+*.webm
+*.zip
+.env

@@ -8,7 +8,7 @@
       "screenshots"
     ],
     "configFile": "C:\\Users\\WorkFire\\Desktop\\Kiro Projects Ai\\Tremor Lab\\playwright.config.ts",
-    "rootDir": "C:/Users/WorkFire/Desktop/Kiro Projects Ai/Tremor Lab/tests/playwright",
+    "rootDir": "<repo>/tests/playwright",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -24,7 +24,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "C:/Users/WorkFire/Desktop/Kiro Projects Ai/Tremor Lab/test-results",
+        "outputDir": "<repo>/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -32,7 +32,7 @@
         },
         "id": "chromium",
         "name": "chromium",
-        "testDir": "C:/Users/WorkFire/Desktop/Kiro Projects Ai/Tremor Lab/tests/playwright",
+        "testDir": "<repo>/tests/playwright",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -40,7 +40,7 @@
         "timeout": 90000
       },
       {
-        "outputDir": "C:/Users/WorkFire/Desktop/Kiro Projects Ai/Tremor Lab/test-results",
+        "outputDir": "<repo>/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -48,7 +48,7 @@
         },
         "id": "firefox",
         "name": "firefox",
-        "testDir": "C:/Users/WorkFire/Desktop/Kiro Projects Ai/Tremor Lab/tests/playwright",
+        "testDir": "<repo>/tests/playwright",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -56,7 +56,7 @@
         "timeout": 90000
       },
       {
-        "outputDir": "C:/Users/WorkFire/Desktop/Kiro Projects Ai/Tremor Lab/test-results",
+        "outputDir": "<repo>/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -64,7 +64,7 @@
         },
         "id": "webkit",
         "name": "webkit",
-        "testDir": "C:/Users/WorkFire/Desktop/Kiro Projects Ai/Tremor Lab/tests/playwright",
+        "testDir": "<repo>/tests/playwright",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
